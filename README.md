@@ -100,7 +100,7 @@ streamlit run app.py
 
 Dashboard monitoring dibuat menggunakan **Metabase** dan menampilkan **16 visualisasi**:
 
-![Dashboard Jaya Jaya Institut](AttiyaDiantiFadli-dashboard.png)
+![Dashboard Jaya Jaya Institut](attiya_dianti_fadli-dashboard.png)
 
 ### Isi Dashboard
 
@@ -178,7 +178,7 @@ docker cp metabase:/data/metabase.db.mv.db ./
   **sudah berisi seluruh dashboard, 16 card/question, dan koneksi database SQLite**.
   Anda tidak perlu membuat ulang apa pun — cukup jalankan seperti di atas.
 
-> **Alternatif tanpa Docker:** gambar `AttiyaDiantiFadli-dashboard.png` pada folder ini
+> **Alternatif tanpa Docker:** gambar `attiya_dianti_fadli-dashboard.png` pada folder ini
 > merupakan screenshot dashboard yang telah dibuat.
 
 ### Ringkasan Insight Dashboard
@@ -296,7 +296,7 @@ submission
 ├── notebook.ipynb                     # notebook (sudah dijalankan, 22 code cell)
 ├── app.py                             # prototype Streamlit
 ├── README.md                          # dokumen ini
-├── AttiyaDiantiFadli-dashboard.png    # screenshot dashboard
+├── attiya_dianti_fadli-dashboard.png    # screenshot dashboard
 ├── metabase.db.mv.db                  # database Metabase (dashboard + 16 cards)
 ├── requirements.txt                   # dependensi
 ├── data.csv                           # dataset (untuk menjalankan ulang notebook)
