@@ -365,20 +365,22 @@ with tab2:
     st.subheader("Faktor yang Paling Berkontribusi pada Prediksi")
     st.caption("Permutation importance pada pipeline (PR-AUC) — dihitung di notebook.")
     # Tampilkan fitur penting secara statis (dari hasil notebook)
-    imp = pd.DataFrame({
-        "Fitur": [
-            "Curricular_units_2nd_sem_approved",
-            "Curricular_units_1st_sem_approved",
-            "Curricular_units_2nd_sem_enrolled",
-            "Curricular_units_1st_sem_enrolled",
-            "Tuition_fees_up_to_date",
-            "Curricular_units_2nd_sem_grade",
-            "Course",
-            "Debtor",
-        ],
-        "Importance": [0.263, 0.084, 0.051, 0.030, 0.021, 0.013, 0.008, 0.003],
-    })
-    st.bar_chart(imp.set_index("Fitur"))
+    fitur_imp = [
+        ("Curricular_units_2nd_sem_approved", 0.263),
+        ("Curricular_units_1st_sem_approved", 0.084),
+        ("Curricular_units_2nd_sem_enrolled", 0.051),
+        ("Curricular_units_1st_sem_enrolled", 0.030),
+        ("Tuition_fees_up_to_date", 0.021),
+        ("Curricular_units_2nd_sem_grade", 0.013),
+        ("Course", 0.008),
+        ("Debtor", 0.003),
+    ]
+    st.markdown("**Permutation importance (PR-AUC) — fitur teratas:**")
+    for nama, nilai in fitur_imp:
+        bar = "█" * int(nilai * 100)
+        st.markdown(
+            f"`{nama}`  \n{bar} **{nilai:.3f}**"
+        )
 
 with tab3:
     st.subheader("Tentang Model")
@@ -386,7 +388,7 @@ with tab3:
     st.markdown(f"- **Jumlah fitur:** {len(feature_columns)}")
     st.markdown(f"- **Threshold keputusan:** {threshold:.2f}")
     st.markdown("**Metrik pada data uji (kelas Dropout):**")
-    st.dataframe(
+    st.table(
         pd.DataFrame(
             {k: [v] for k, v in metrics.items()}
         ).T.rename(columns={0: "nilai"})
