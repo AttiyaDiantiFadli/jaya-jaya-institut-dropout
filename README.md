@@ -383,26 +383,6 @@ Berikut action items yang dapat dilakukan Jaya Jaya Institut untuk menekan angka
 
 ---
 
-## 📎 Catatan Tambahan
-
-### Kriteria Pemenuhan Submission
-
-- ✅ **Kriteria 1** — templat proyek & Markdown dilengkapi (file ini + notebook).
-- ✅ **Kriteria 2** — proses data science lengkap: Business Understanding → Data
-  Understanding → Data Preparation → Modeling → Evaluation → Deployment.
-- ✅ **Kriteria 3** — dashboard Metabase (16 visualisasi) + `metabase.db.mv.db` +
-  kredensial email/password + screenshot.
-- ✅ **Kriteria 4** — prototype Streamlit siap pakai + `requirements.txt` + link cloud.
-- ✅ **Kriteria 5** — rekomendasi action items (di atas).
-
-### Saran Nilai Tambah yang Diterapkan
-
-- ✅ **Text cell dokumentasi lengkap** pada notebook (setiap tahap dijelaskan + insight).
-- ✅ **Visualisasi data efektif & berintegritas** (label jelas, tanpa distorsi sumbu,
-  warna konsisten, insight tertulis).
-- ✅ **UI prototipe Streamlit yang bagus** (hero, kartu risiko berwarna, CSS kustom).
-- ⬜ **Video singkat 5 menit** — lihat `AttiyaDiantiFadli-video.md` untuk outline narasi.
-
 ### Kontak & Link
 
 - **GitHub:** https://github.com/AttiyaDiantiFadli
