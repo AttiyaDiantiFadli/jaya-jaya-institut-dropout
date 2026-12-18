@@ -266,11 +266,11 @@ streamlit run app.py
 | **Fitur** | 43 fitur (termasuk *feature engineering*) |
 | **Training data** | 4.424 mahasiswa (80% train / 20% test, *stratified*) |
 | **Class handling** | `class_weight="balanced"` (kelas tidak seimbang) |
-| **Accuracy** | 0,895 |
-| **Precision (Dropout)** | 0,866 |
+| **Accuracy** | 0,896 |
+| **Precision (Dropout)** | 0,869 |
 | **Recall (Dropout)** | 0,796 |
-| **F1-Score (Dropout)** | 0,829 |
-| **ROC-AUC** | **0,937** |
+| **F1-Score (Dropout)** | 0,831 |
+| **ROC-AUC** | **0,938** |
 | **Model size** | 0,53 MB |
 
 ### Feature Engineering
@@ -292,7 +292,7 @@ Selain 37 kolom mentah, model juga memakai fitur turunan:
 ```
 submission
 ├── model/
-│   └── dropout_model.joblib          # model terlatih (181 KB)
+│   └── dropout_model.joblib          # model terlatih (539 KB)
 ├── notebook.ipynb                     # notebook (sudah dijalankan, 22 code cell)
 ├── app.py                             # prototype Streamlit
 ├── README.md                          # dokumen ini
@@ -323,8 +323,8 @@ prediktif yang siap digunakan.
 
 ### Solusi yang Dihasilkan
 
-1. **Model Machine Learning** — *Gradient Boosting* dengan **ROC-AUC 0,937**,
-   **Recall 0,796**, **F1 0,829** — mampu mengidentifikasi mahasiswa berisiko tinggi
+1. **Model Machine Learning** — *Gradient Boosting* dengan **ROC-AUC 0,938**,
+   **Recall 0,796**, **F1 0,831** — mampu mengidentifikasi mahasiswa berisiko tinggi
    sebelum benar-benar dropout.
 2. **Prototype Streamlit** — UI interaktif untuk memprediksi risiko per mahasiswa
    (input profil → probabilitas + rekomendasi intervensi).
