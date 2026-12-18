@@ -19,6 +19,7 @@ import joblib
 import numpy as np
 import pandas as pd
 import streamlit as st
+import altair as alt
 
 # ---------------------------------------------------------------------------
 # Konfigurasi halaman
@@ -375,12 +376,43 @@ with tab2:
         ("Course", 0.008),
         ("Debtor", 0.003),
     ]
-    st.markdown("**Permutation importance (PR-AUC) — fitur teratas:**")
-    for nama, nilai in fitur_imp:
-        bar = "█" * int(nilai * 100)
-        st.markdown(
-            f"`{nama}`  \n{bar} **{nilai:.3f}**"
+    imp_df = pd.DataFrame(fitur_imp, columns=["Fitur", "Importance"])
+    imp_df["Importance_pct"] = imp_df["Importance"] * 100
+    # Label ringkas agar tidak terpotong di sumbu Y
+    label_peta = {
+        "Curricular_units_2nd_sem_approved": "Kredit lulus sem 2",
+        "Curricular_units_1st_sem_approved": "Kredit lulus sem 1",
+        "Curricular_units_2nd_sem_enrolled": "Kredit ambil sem 2",
+        "Curricular_units_1st_sem_enrolled": "Kredit ambil sem 1",
+        "Tuition_fees_up_to_date": "Status SPP",
+        "Curricular_units_2nd_sem_grade": "Nilai rata sem 2",
+        "Course": "Program studi",
+        "Debtor": "Status hutang",
+    }
+    imp_df["Label"] = imp_df["Fitur"].map(label_peta)
+
+    chart = (
+        alt.Chart(imp_df)
+        .mark_bar(color="#e74c3c")
+        .encode(
+            x=alt.X("Importance_pct:Q", title="Importance (%)"),
+            y=alt.Y(
+                "Label:N",
+                sort=alt.EncodingSortField(field="Importance", order="descending"),
+                title=None,
+            ),
+            tooltip=[
+                alt.Tooltip("Fitur:N", title="Fitur"),
+                alt.Tooltip("Importance_pct", title="Importance (%)"),
+            ],
         )
+        .properties(height=360)
+    )
+    st.altair_chart(chart, use_container_width=True)
+    st.caption(
+        "Semakin tinggi importance, semakin besar kontribusi fitur terhadap performa model. "
+        "Nilai diambil dari permutation importance (PR-AUC) pada pipeline di notebook."
+    )
 
 with tab3:
     st.subheader("Tentang Model")
