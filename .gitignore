@@ -14,11 +14,3 @@ env/
 Thumbs.db
 .vscode/
 .idea/
-
-# File besar yang tidak perlu di repo deploy
-metabase.db.mv.db
-students.db
-data.csv
-*.mp4
-*.png
-*.zip
