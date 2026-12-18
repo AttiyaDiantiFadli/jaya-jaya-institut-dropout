@@ -204,12 +204,19 @@ if not ARTIFACT_OK:
 # ---------------------------------------------------------------------------
 # Strip metrik model
 # ---------------------------------------------------------------------------
-m1, m2, m3, m4, m5 = st.columns(5)
-m1.metric("Model", model_name)
-m2.metric("Recall", f"{metrics.get('Recall', 0):.3f}")
-m3.metric("Precision", f"{metrics.get('Precision', 0):.3f}")
-m4.metric("ROC-AUC", f"{metrics.get('ROC-AUC', 0):.3f}")
-m5.metric("PR-AUC", f"{metrics.get('PR-AUC', 0):.3f}")
+st.markdown(
+    f"<div style='background:#0e1117;border:1px solid #262730;border-radius:8px;"
+    f"padding:10px 14px;margin-bottom:10px'>"
+    f"<span style='color:#8a8d93;font-size:12px'>MODEL</span><br>"
+    f"<span style='color:#fafafa;font-size:18px;font-weight:600'>{model_name}</span>"
+    f"</div>",
+    unsafe_allow_html=True,
+)
+m1, m2, m3, m4 = st.columns(4)
+m1.metric("Recall", f"{metrics.get('Recall', 0):.3f}")
+m2.metric("Precision", f"{metrics.get('Precision', 0):.3f}")
+m3.metric("ROC-AUC", f"{metrics.get('ROC-AUC', 0):.3f}")
+m4.metric("PR-AUC", f"{metrics.get('PR-AUC', 0):.3f}")
 
 st.markdown('<hr class="divider">', unsafe_allow_html=True)
 
