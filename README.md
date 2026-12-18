@@ -248,7 +248,7 @@ secara lokal maupun melalui cloud.
 
 ### Link Prototype (Streamlit Community Cloud)
 
-> **https://jayajayainstitut-dropout-cnymhkmjspdrz54bbkb6a.streamlit.app**
+> **https://jaya-jaya-institut-dropout-cnymhkmjsjpdrz54bbkb6a.streamlit.app**
 
 *(Masukkan link ini di kolom submission Dicoding.)*
 
@@ -447,7 +447,7 @@ prediktif yang siap digunakan.
 
 - **GitHub:** https://github.com/AttiyaDiantiFadli
 - **Repo deploy (Streamlit):** https://github.com/AttiyaDiantiFadli/jaya-jaya-institut-dropout
-- **Streamlit Cloud:** https://jayajayainstitut-dropout-cnymhkmjspdrz54bbkb6a.streamlit.app
+- **Streamlit Cloud:** https://jaya-jaya-institut-dropout-cnymhkmjsjpdrz54bbkb6a.streamlit.app
 
 ---
 
