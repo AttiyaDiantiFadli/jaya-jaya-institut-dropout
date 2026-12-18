@@ -420,10 +420,13 @@ with tab3:
     st.markdown(f"- **Jumlah fitur:** {len(feature_columns)}")
     st.markdown(f"- **Threshold keputusan:** {threshold:.2f}")
     st.markdown("**Metrik pada data uji (kelas Dropout):**")
-    st.table(
-        pd.DataFrame(
-            {k: [v] for k, v in metrics.items()}
-        ).T.rename(columns={0: "nilai"})
+    metrik_rows = "\n".join(f"| {k} | {v} |" for k, v in metrics.items())
+    st.markdown(
+        f"""
+| Metrik | Nilai |
+|---|---|
+{metrik_rows}
+"""
     )
     st.caption(
         "Model dilatih hanya pada mahasiswa berstatus Dropout & Graduate. "
