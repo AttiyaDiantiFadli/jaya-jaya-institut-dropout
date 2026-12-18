@@ -209,9 +209,9 @@ secara lokal maupun melalui cloud.
 
 ### 🔗 Link Prototype (Streamlit Community Cloud)
 
-> **https://jayajayainstitut-dropout.streamlit.app**
+> **https://jayajayainstitut-dropout-cnymhkmjspdrz54bbkb6a.streamlit.app**
 
-*(Masukkan link ini di kolom submission Dicoding — ganti jika nama aplikasi Anda berbeda.)*
+*(Masukkan link ini di kolom submission Dicoding.)*
 
 ### Menjalankan Secara Lokal
 
@@ -229,13 +229,22 @@ streamlit run app.py
 ### Deploy ke Streamlit Community Cloud
 
 1. Push folder submission ini ke **repository GitHub publik**
-   (mis.: `https://github.com/AttiyaDiantiFadli/jaya-jaya-institut`).
+   (mis.: `https://github.com/AttiyaDiantiFadli/jaya-jaya-institut-dropout` — **repo deploy sudah tersedia**).
 2. Buka [share.streamlit.io](https://share.streamlit.io) → *Sign in with GitHub*.
 3. Klik **Create app** → pilih repo, branch, dan `app.py` sebagai *Main file path*.
 4. Klik **Deploy** — Streamlit otomatis membaca `requirements.txt`.
+5. ⚠️ **PENTING — atur Python version ke 3.12:**
+   > Di dashboard Streamlit Cloud → app Anda → **⋮** → **Settings** →
+   > **Advanced settings** → **Python version** → pilih **3.12** → **Save** → **Reboot app**.
+
+   Streamlit Cloud default-nya memakai Python **3.14**, dan pada versi itu *wheel*
+   pra-bangun untuk `scikit-learn==1.5.1` tidak tersedia — pip akan *build from source*
+   (sangat lama / bisa gagal). Dengan Python **3.12**, wheel tersedia sehingga build
+   berjalan cepat dan model joblib dapat di-load.
 
 **File yang wajib ter-push** (untuk deployment):
 `app.py`, `requirements.txt`, dan folder `model/` berisi `dropout_model.joblib`.
+
 
 ### Fitur Prototype
 
@@ -397,7 +406,8 @@ Berikut action items yang dapat dilakukan Jaya Jaya Institut untuk menekan angka
 ### Kontak & Link
 
 - **GitHub:** https://github.com/AttiyaDiantiFadli
-- **Streamlit Cloud:** https://jayajayainstitut-dropout.streamlit.app *(ganti sesuai nama app Anda)*
+- **Repo deploy (Streamlit):** https://github.com/AttiyaDiantiFadli/jaya-jaya-institut-dropout
+- **Streamlit Cloud:** https://jayajayainstitut-dropout-cnymhkmjspdrz54bbkb6a.streamlit.app
 
 ---
 
