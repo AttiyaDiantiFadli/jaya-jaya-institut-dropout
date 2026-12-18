@@ -292,16 +292,15 @@ Selain 37 kolom mentah, model juga memakai fitur turunan:
 ```
 submission
 ├── model/
-│   └── dropout_model.joblib          # model terlatih (0,53 MB)
+│   └── dropout_model.joblib          # model terlatih (181 KB)
 ├── notebook.ipynb                     # notebook (sudah dijalankan, 22 code cell)
 ├── app.py                             # prototype Streamlit
-├── requirements.txt                   # dependensi
-├── data.csv                           # dataset (untuk menjalankan ulang)
 ├── README.md                          # dokumen ini
-├── metabase.db.mv.db                  # database Metabase (dashboard + 16 cards)
-├── students.db                        # database SQLite aplikasi (tabel students_master)
 ├── AttiyaDiantiFadli-dashboard.png    # screenshot dashboard
-└── AttiyaDiantiFadli-video.md         # outline skrip video 5 menit (opsional)
+├── metabase.db.mv.db                  # database Metabase (dashboard + 16 cards)
+├── requirements.txt                   # dependensi
+├── data.csv                           # dataset (untuk menjalankan ulang notebook)
+└── students.db                        # database SQLite aplikasi (tabel students_master)
 ```
 
 ---
